@@ -1,6 +1,61 @@
 {
-  "updated": "2026-10-30T09:36:18Z",
+  "updated": "2026-12-07T07:08:25Z",
   "channelId": "UCsT91pIhTKStm65nTWBt_0Q",
   "channelUrl": "https://www.youtube.com/@Actually-Well",
-  "videos": []
+  "videos": [
+    {
+      "id": "bCJYKYc8Vsk",
+      "title": "Actually Well: When Managing Symptoms Isn't Enough",
+      "published": "2026-12-07T07:00:15+00:00",
+      "description": "After years of therapy, a lot of people aren't getting worse. They just aren't getting better. Actually Well is about the kind of change that doesn't need managing. Two registered psychologists, Cal and Dr. Jeffy, kept meeting the same kind of person: years into therapy and...",
+      "url": "https://www.youtube.com/watch?v=bCJYKYc8Vsk",
+      "thumbnail": "https://i.ytimg.com/vi/bCJYKYc8Vsk/hqdefault.jpg",
+      "short": false
+    },
+    {
+      "id": "R-DcaueOYA4",
+      "title": "Actually Free: Religious Shame vs. Real Freedom",
+      "published": "2026-12-07T06:59:35+00:00",
+      "description": "Freedom in Christ gets preached every Sunday, so why do so many Christians still live with shame, guilt and fear? Cal argues most of us were handed parole instead. Using two versions of a death-row story, Cal walks Dr. Jeffy through the difference between being released from...",
+      "url": "https://www.youtube.com/watch?v=R-DcaueOYA4",
+      "thumbnail": "https://i.ytimg.com/vi/R-DcaueOYA4/hqdefault.jpg",
+      "short": false
+    },
+    {
+      "id": "7WgRIIOmY1I",
+      "title": "Actually Free Redux: Why Grace and Good Therapy Reject Shame",
+      "published": "2026-12-07T06:58:04+00:00",
+      "description": "Shame is a useful tool for control and a terrible foundation for a self. Cal and Dr. Jeffy take on the hard questions Actually Free left behind, for believers and skeptics alike. Why would two registered psychologists talk theology at all? And why should anyone who doesn't...",
+      "url": "https://www.youtube.com/watch?v=7WgRIIOmY1I",
+      "thumbnail": "https://i.ytimg.com/vi/7WgRIIOmY1I/hqdefault.jpg",
+      "short": false
+    },
+    {
+      "id": "qXqBEpH_oeo",
+      "title": "Actually Sober: Once an Addict, Always an Addict? (Pt 1)",
+      "published": "2026-12-07T06:57:24+00:00",
+      "description": "Once an addict, always an addict? Cal and Dr. Jeffy question the slogan and look at why shame, not a lack of willpower, keeps the addictive cycle turning. Cal starts with one of the oldest pictures of addiction we have: Jeremiah's broken cisterns, which only make sense once...",
+      "url": "https://www.youtube.com/watch?v=qXqBEpH_oeo",
+      "thumbnail": "https://i.ytimg.com/vi/qXqBEpH_oeo/hqdefault.jpg",
+      "short": false
+    },
+    {
+      "id": "PzeHpoukuC4",
+      "title": "Actually Sober: Why Addiction Heals in Relationship (Pt 2)",
+      "published": "2026-12-07T06:56:01+00:00",
+      "description": "Healing from addiction takes more than stopping the behaviour. Cal and Dr. Jeffy explain why relationship, not policing, is what turns an ex-addict into a non-addict. Part 2 opens with a story from Cal's early years in practice: an unusual intervention in a church-based...",
+      "url": "https://www.youtube.com/watch?v=PzeHpoukuC4",
+      "thumbnail": "https://i.ytimg.com/vi/PzeHpoukuC4/hqdefault.jpg",
+      "short": false
+    },
+    {
+      "id": "qnFlaQHALH4",
+      "title": "Actually Conscious: What Freud Got Right About Trauma",
+      "published": "2026-12-07T06:55:05+00:00",
+      "description": "What Freud got right about trauma, and how psychology lost it, explains the penguin on our logo. Cal and Dr. Jeffy on what we hold under the surface. In 1896 Freud traced \"hysteria\" to childhood sexual abuse that lingered as memory. Later the unconscious became a deep, dark...",
+      "url": "https://www.youtube.com/watch?v=qnFlaQHALH4",
+      "thumbnail": "https://i.ytimg.com/vi/qnFlaQHALH4/hqdefault.jpg",
+      "short": false
+    }
+  ]
 }
