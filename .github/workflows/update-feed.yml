@@ -16,65 +16,67 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch latest video from YouTube RSS
-        id: fetch
+      # Fixed Dec 2026: titles and descriptions are now read as data, so an
+      # apostrophe (for example "Isn't") can no longer break the script.
+      - name: Update feed.json from YouTube RSS (latest only, never overwrites featured)
+        env:
+          CHANNEL_ID: UCsT91pIhTKStm65nTWBt_0Q
         run: |
-          CHANNEL_ID="UCsT91pIhTKStm65nTWBt_0Q"
-          RSS_URL="https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}"
-
-          # Fetch RSS feed
-          RSS=$(curl -sL "$RSS_URL")
-
-          # Extract latest video ID, title, and description
-          VIDEO_ID=$(echo "$RSS" | grep -o '<yt:videoId>[^<]*</yt:videoId>' | head -1 | sed 's/<[^>]*>//g')
-          VIDEO_TITLE=$(echo "$RSS" | grep -o '<title>[^<]*</title>' | sed -n '2p' | sed 's/<[^>]*>//g')
-          VIDEO_DESC=$(echo "$RSS" | grep -o '<media:description>[^<]*</media:description>' | head -1 | sed 's/<[^>]*>//g' | cut -c1-300)
-
-          echo "video_id=$VIDEO_ID" >> $GITHUB_OUTPUT
-          echo "video_title=$VIDEO_TITLE" >> $GITHUB_OUTPUT
-          # Use delimiter to handle multi-line description
-          echo "video_desc<<EOF_DESC" >> $GITHUB_OUTPUT
-          echo "$VIDEO_DESC" >> $GITHUB_OUTPUT
-          echo "EOF_DESC" >> $GITHUB_OUTPUT
-
-      - name: Update feed.json (latest only, never overwrites featured)
-        run: |
-          VIDEO_ID="${{ steps.fetch.outputs.video_id }}"
-          VIDEO_TITLE="${{ steps.fetch.outputs.video_title }}"
-
-          if [ -z "$VIDEO_ID" ]; then
-            echo "No video ID found — skipping update."
-            exit 0
-          fi
-
-          # Read current feed.json
-          CURRENT_LATEST=$(python3 -c "import json; d=json.load(open('feed.json')); print(d.get('latest') or '')")
-
-          if [ "$VIDEO_ID" = "$CURRENT_LATEST" ]; then
-            echo "Latest video unchanged ($VIDEO_ID) — no update needed."
-            exit 0
-          fi
-
-          # Update only the 'latest' and 'latestTitle' fields — never touch 'featured'
           python3 - <<'PYEOF'
-          import json, sys
+          import json, os, urllib.request
+          import xml.etree.ElementTree as ET
 
-          with open('feed.json', 'r') as f:
+          url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + os.environ["CHANNEL_ID"]
+          try:
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  xml_text = r.read()
+          except Exception as e:
+              print(f"Could not fetch the YouTube RSS ({e}). Skipping update.")
+              raise SystemExit(0)
+
+          ns = {
+              "a": "http://www.w3.org/2005/Atom",
+              "yt": "http://www.youtube.com/xml/schemas/2015",
+              "media": "http://search.yahoo.com/mrss/",
+          }
+          entry = ET.fromstring(xml_text).find("a:entry", ns)
+          if entry is None:
+              print("No videos in the RSS. Skipping update.")
+              raise SystemExit(0)
+
+          video_id = (entry.findtext("yt:videoId", "", ns) or "").strip()
+          title = (entry.findtext("a:title", "", ns) or "").strip()
+          desc = entry.findtext("media:group/media:description", "", ns) or ""
+          desc = " ".join(desc.split())  # one line
+          if len(desc) > 300:  # first 300 characters, ending on a whole word
+              desc = desc[:300].rsplit(" ", 1)[0]
+
+          if not video_id:
+              print("No video ID found. Skipping update.")
+              raise SystemExit(0)
+
+          with open("feed.json") as f:
               data = json.load(f)
 
-          data['latest'] = '${{ steps.fetch.outputs.video_id }}'
-          data['latestTitle'] = '${{ steps.fetch.outputs.video_title }}'
-          data['latestDescription'] = '${{ steps.fetch.outputs.video_desc }}'
+          if video_id == (data.get("latest") or ""):
+              print(f"Latest video unchanged ({video_id}). No update needed.")
+              raise SystemExit(0)
 
-          with open('feed.json', 'w') as f:
+          # Update only the 'latest' fields; never touch 'featured'
+          data["latest"] = video_id
+          data["latestTitle"] = title
+          data["latestDescription"] = desc
+
+          with open("feed.json", "w") as f:
               json.dump(data, f, indent=2)
-              f.write('\n')
+              f.write("\n")
 
           # Also write feed.js for JSONP delivery
-          with open('feed.js', 'w') as f:
-              f.write('window._awFeed(' + json.dumps(data, separators=(',',':')) + ');\n')
+          with open("feed.js", "w") as f:
+              f.write("window._awFeed(" + json.dumps(data, separators=(",", ":")) + ");\n")
 
-          print(f"Updated latest to: {data['latest']}")
+          print(f"Updated latest to: {video_id} ({title})")
           PYEOF
 
       - name: Commit and push if changed
